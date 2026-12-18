@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>物件紹介プレゼン</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #c9a227;
+    --gray: #8a8f98;
+  }
+  body {
+    font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    color: #222;
+    scroll-behavior: smooth;
+  }
+  section.slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 8%;
+  }
+  .slide-no {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    font-size: 14px;
+    color: var(--gray);
+  }
+  section.slide { position: relative; }
+  section.slide h2 {
+    position: relative;
+    padding-left: 22px;
+  }
+  section.slide h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 28px;
+    background: var(--gold);
+    border-radius: 3px;
+  }
+
+  /* Slide 1: タイトル */
+  #slide1 {
+    background: #1f3a5f;
+    color: #fff;
+    text-align: center;
+    align-items: center;
+  }
+  #slide1 h1 {
+    font-size: 72px;
+    margin-bottom: 16px;
+    letter-spacing: 2px;
+  }
+  #slide1 p {
+    font-size: 20px;
+    color: #cfe0f2;
+  }
+  #slide1 .tag {
+    margin-top: 32px;
+    font-size: 16px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 8px 24px;
+    display: inline-block;
+  }
+
+  /* Slide 2: 物件概要 */
+  #slide2 { background: #f5f7fa; }
+  #slide2 h2 { font-size: 32px; margin-bottom: 32px; color: #1f3a5f; }
+  .info-table {
+    width: 100%;
+    max-width: 640px;
+    border-collapse: collapse;
+  }
+  .info-table tr { border-bottom: 1px solid #d9dfe6; }
+  .info-table th, .info-table td {
+    text-align: left;
+    padding: 16px 12px;
+    font-size: 22px;
+  }
+  .info-table th {
+    width: 160px;
+    color: var(--gray);
+    font-weight: 600;
+  }
+
+  /* Slide 3: アピールポイント */
+  #slide3 { background: #fff; }
+  #slide3 h2 { font-size: 40px; margin-bottom: 32px; color: #1f3a5f; }
+  .point-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 700px;
+  }
+  .point-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #f5f7fa;
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .point-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+    width: 40px;
+  }
+  .point-text h3 { font-size: 22px; margin-bottom: 4px; }
+  .point-text p { font-size: 17px; color: var(--gray); }
+
+  /* Slide 4: 間取り・設備 */
+  #slide4 {
+    padding: 0;
+    flex-direction: row;
+    align-items: stretch;
+    color: #fff;
+  }
+  .perspective {
+    flex: 1 1 50%;
+    position: relative;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 2px, transparent 2px 70px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 55px),
+      linear-gradient(180deg, #7fa3d4 0%, #4a6fa5 40%, #1f3a5f 100%);
+  }
+  .perspective::after {
+    content: "外観パース（仮）";
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    background: rgba(0,0,0,0.35);
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+  .slide4-content {
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #1f3a5f;
+    padding: 60px 48px;
+  }
+  .slide4-content h2 { font-size: 40px; margin-bottom: 32px; }
+  .layout-box {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .layout-plan {
+    align-self: flex-start;
+    width: 160px;
+    height: 120px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    background: #2e4e78;
+    border: 2px solid var(--gold);
+  }
+  .property-desc {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #cfe0f2;
+  }
+  .equip-list {
+    list-style: none;
+    font-size: 19px;
+    line-height: 2.2;
+  }
+  .equip-list li::before { content: "・"; color: var(--gold); }
+
+  /* Slide 5: 問い合わせ */
+  #slide5 {
+    background: #f5f7fa;
+    text-align: center;
+    align-items: center;
+  }
+  #slide5 h2 { font-size: 40px; margin-bottom: 20px; color: #1f3a5f; }
+  #slide5 p { font-size: 19px; color: #333; margin-bottom: 8px; }
+  .contact-box {
+    margin-top: 24px;
+    background: #fff;
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 24px 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .contact-box p { font-size: 22px; color: #222; font-weight: 600; }
+  .contact-box p + p { color: #333; font-size: 20px; }
+</style>
+</head>
+<body>
+
+<section class="slide" id="slide1">
+  <h1>{{物件名}}</h1>
+  <p>{{キャッチコピー}}</p>
+  <span class="tag">物件紹介資料</span>
+</section>
+
+<section class="slide" id="slide2">
+  <span class="slide-no">2 / 5</span>
+  <h2>物件概要</h2>
+  <table class="info-table">
+    <tr><th>物件名</th><td>{{物件名}}</td></tr>
+    <tr><th>所在地</th><td>{{所在地}}</td></tr>
+    <tr><th>価格</th><td>{{価格}}</td></tr>
+    <tr><th>専有面積</th><td>{{専有面積}}</td></tr>
+    <tr><th>間取り</th><td>{{間取り}}</td></tr>
+    <tr><th>最寄駅</th><td>{{最寄駅}}</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="slide3">
+  <span class="slide-no">3 / 5</span>
+  <h2>アピールポイント</h2>
+  <div class="point-list">
+    <div class="point-item">
+      <div class="point-num">01</div>
+      <div class="point-text">
+        <h3>{{ポイント1見出し}}</h3>
+        <p>{{ポイント1本文}}</p>
+      </div>
+    </div>
+    <div class="point-item">
+      <div class="point-num">02</div>
+      <div class="point-text">
+        <h3>{{ポイント2見出し}}</h3>
+        <p>{{ポイント2本文}}</p>
+      </div>
+    </div>
+    <div class="point-item">
+      <div class="point-num">03</div>
+      <div class="point-text">
+        <h3>{{ポイント3見出し}}</h3>
+        <p>{{ポイント3本文}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="slide4">
+  <span class="slide-no">4 / 5</span>
+  <div class="perspective"></div>
+  <div class="slide4-content">
+  <h2>間取り・設備</h2>
+  <div class="layout-box">
+    <div class="layout-plan">{{間取り}}<br>間取り図</div>
+    <p class="property-desc">{{物件説明}}</p>
+    <ul class="equip-list">
+      <li>{{設備1}}</li>
+      <li>{{設備2}}</li>
+      <li>{{設備3}}</li>
+      <li>{{設備4}}</li>
+      <li>{{設備5}}</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<section class="slide" id="slide5">
+  <span class="slide-no">5 / 5</span>
+  <h2>お問い合わせ</h2>
+  <p>内見のご予約・ご質問はお気軽にどうぞ。</p>
+  <div class="contact-box">
+    <p>{{会社名・担当者}}</p>
+    <p>TEL: {{電話番号}}</p>
+  </div>
+</section>
+
+</body>
+</html>
